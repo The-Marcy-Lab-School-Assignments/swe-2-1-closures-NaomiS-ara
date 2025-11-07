@@ -13,11 +13,18 @@ For each prompt below, write your response in the space provided. Aim to answer 
 
 ### Prompt 1
 
-What are the core principles of encapsulation in object-oriented programming?
+What are the core principles of encapsulation in object-oriented programming? 
 
 ### Response 1
 
-Your response here...
+To start off, Encapsulation refers to the bundling of data with the methods that operate that data into a single object. 
+
+The core principles of **encapsulation** in object-oriented programming are:
+
+1. **Data hiding:** Internal object details (like fields or implementation logic) are hidden from external access. Only necessary information is exposed through public methods.
+2. **Controlled access:** Access to an object’s data is managed through getters, setters, or public interfaces, ensuring proper validation and maintaining object integrity.
+3. **Modularity:** Each object manages its own state and behavior, promoting separation of concerns and easier maintenance.
+4. **Abstraction:** Encapsulation supports abstraction by exposing only essential functionality while concealing the internal workings.
 
 ---
 
@@ -39,7 +46,9 @@ First, define what a **closure** is in your own words and then explain how this 
 
 ### Response 2
 
-Your response here...
+A closure is a feature in JavaScript where an inner function has access to variables defined in its outer function’s scope, even after that outer function has finished executing.
+In the example, the callback function inside map() forms a closure because it accesses the variable multiplier from the outer function multiplyNumsBy. Even though map() executes its callback separately, the callback still “remembers” the value of multiplier, demonstrating closure behavior.
+
 
 ---
 
@@ -54,8 +63,8 @@ const makeAnimal = (name, species, sound) => {
   const animal = {
     name: name,
     species: species,
-    makeNoise: () => {
-      console.log(`${this.name} the ${this.species} says ${sound}`)
+    makeNoise: function() {
+      console.log(`${this.name} the ${this.species} says ${sound}`);
     }
   }
   return animal;
@@ -76,4 +85,6 @@ Finally, update the code snippet above to fix it.
 
 ### Response 3
 
-Your response here...
+The this keyword refers to the object that the current function is being executed on — it represents the execution context.
+In the given code, this.name and this.species return undefined because the makeNoise method is defined as an arrow function. Arrow functions don’t have their own this; instead, they inherit it from the surrounding (lexical) scope. In this case, this does not refer to the animal object but to the outer context, where name and species are undefined.
+To fix this, you can define makeNoise as a regular function, which binds its own this to the object that calls it:
